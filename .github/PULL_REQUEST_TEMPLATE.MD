@@ -31,7 +31,7 @@ merge of your pull request!
 
 <!-- to check an item, place an "x" in the box like so: "- [x] Documentation" -->
 
-- [ ] Documentation added to the README.md OR link to PR on https://github.com/specmatic/specmatic-documentation
+- [ ] Documentation added to the README.md
 - [ ] Tests
 
 <!-- Kindly link the issue that this PR will be addressing -->

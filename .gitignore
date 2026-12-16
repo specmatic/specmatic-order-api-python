@@ -1,8 +1,6 @@
 .DS_Store
 *.idea
-.specmatic
 .venv
 .vscode
 __pycache__
 build
-build/reports/specmatic/
