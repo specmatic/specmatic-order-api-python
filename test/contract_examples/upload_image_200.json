@@ -1,0 +1,17 @@
+{
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/10/image",
+    "multipart-formdata": [
+      { "name": "image", "filename": "@specs/box_image.jpg", "contentType": "image/jpeg" }
+    ]
+  },
+  "http-response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "message": "Product image updated successfully",
+      "productId": "$match(exact: 10)"
+    }
+  }
+}

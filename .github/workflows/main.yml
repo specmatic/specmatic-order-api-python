@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }} # Empty means the trial license
     steps:
       - uses: actions/checkout@v6
 
@@ -24,5 +26,16 @@ jobs:
       - name: Check that the application loads
         run: python -c "import app"
 
+      - name: Lint the API specification
+        continue-on-error: true # Report existing violations without failing the build
+        run: ./scripts/lint-api-spec.sh
+
       - name: Run tests
         run: pytest test
+
+      - name: Upload Specmatic reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-reports
+          path: build/reports/specmatic/

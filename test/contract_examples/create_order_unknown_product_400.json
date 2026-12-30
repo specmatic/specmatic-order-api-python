@@ -1,0 +1,18 @@
+{
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": { "Content-Type": "application/json", "Authenticate": "test-key" },
+    "body": { "productid": 9999, "count": 1, "status": "pending" }
+  },
+  "http-response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "timestamp": "2023-03-17T12:06:56.177+00:00",
+      "status": 400,
+      "error": "Bad Request",
+      "message": "$match(exact: Cannot add Order, Product with ID 9999 was not found)"
+    }
+  }
+}

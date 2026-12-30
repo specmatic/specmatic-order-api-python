@@ -1,0 +1,19 @@
+{
+  "http-request": {
+    "method": "PUT",
+    "path": "/products/344/image",
+    "multipart-formdata": [
+      { "name": "image", "filename": "@specs/box_image.jpg", "contentType": "image/jpeg" }
+    ]
+  },
+  "http-response": {
+    "status": 404,
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "timestamp": "2023-03-17T12:06:56.177+00:00",
+      "status": 404,
+      "error": "Not Found",
+      "message": "Product with ID 344 was not found"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/orders",
+    "query": { "status": "shipped" }
+  },
+  "http-response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "timestamp": "2023-03-17T12:06:56.177+00:00",
+      "status": 400,
+      "error": "Bad Request",
+      "message": "Must be one of: fulfilled, pending, cancelled."
+    }
+  }
+}
