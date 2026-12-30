@@ -131,6 +131,9 @@ paths:
           schema:
             type: integer
           description: ID of the product to update the image for
+          examples:
+            UPDATE_PRODUCT_IMAGE:
+              value: 10
       requestBody:
         description: Image file to be associated with the product
         required: true

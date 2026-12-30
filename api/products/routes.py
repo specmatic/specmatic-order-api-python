@@ -1,5 +1,4 @@
-from flask import Blueprint, Response, jsonify, request
-from werkzeug.exceptions import HTTPException
+from flask import Blueprint, Response, abort, jsonify, request
 
 from api import database
 from api.models import Id
@@ -47,12 +46,10 @@ def delete_product(id: str):  # noqa: A002F
 
 @products.route("<id>/image", methods=["PUT"])
 def update_product_image(id: str):  # noqa: A002
+    if request.mimetype != "multipart/form-data":
+        abort(415, "Unsupported media type")
     new_image = Product.validate_image(request.files.get("image"))
     params: Id = Id.load(id)
-    try:
-        product = database.get_product_by_id_or_404(params.id)
-    except HTTPException:
-        # TODO: Add example id in openAPI Specification on order_api_v3.yaml
-        return jsonify(message="Product image updated successfully", productId=params.id)
+    product = database.get_product_by_id_or_404(params.id)
     database.update_product_image(product, new_image)
     return jsonify(message="Product image updated successfully", productId=params.id)
